@@ -329,7 +329,7 @@ fn extract_aggregator_ids(workflow_text: &str) -> Result<BTreeSet<String>> {
 ///
 /// Failure notification is produced by
 /// the CI watch (`.github/workflows/ci-watch.yml`), which reads the
-/// failed runs every half hour, so no in-workflow `notify-failure` job
+/// failed runs four times a day, so no in-workflow `notify-failure` job
 /// needs a `needs:` list of every gate.
 ///
 /// # Errors

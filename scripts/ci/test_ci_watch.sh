@@ -91,9 +91,12 @@ cat > "$scratch/bin/curl" <<'CURL'
 #!/usr/bin/env bash
 set -euo pipefail
 while (( $# > 0 )); do
-  if [[ "$1" == --mail-rcpt ]]; then
-    printf 'MAIL %s\n' "$2" >> "$CALLS"
-  fi
+  case "$1" in
+    --mail-rcpt) printf 'MAIL %s\n' "$2" >> "$CALLS" ;;
+    --mail-from) printf 'FROM %s\n' "$2" >> "$CALLS" ;;
+    --url) printf 'RELAY %s\n' "$2" >> "$CALLS" ;;
+    --user) printf 'LOGIN %s\n' "$2" >> "$CALLS" ;;
+  esac
   shift
 done
 CURL
@@ -136,7 +139,7 @@ fresh() {
 watch() {
   status=0
   out="$(env PATH="$scratch/bin:$PATH" GH_REPO=o/r ASSIGNEE=owner \
-    SMTP_USER="${smtp_user-mailer}" SMTP_PASSWORD="${smtp_password-secret}" \
+    RESEND_API_KEY="${resend_key-re_secret}" \
     bash "$script" 2>&1)" || status=$?
 }
 
@@ -182,7 +185,8 @@ watch
 expect "a genuine failure on main is filed and mailed" 0 \
   "-rerun-failed-jobs" "+POST /repos/o/r/issues title=🔴 CI Failure: PR Fast CI - 0123456" \
   "+labels[]=ci-failure-pr-fast labels[]=ci-failure assignees[]=owner" \
-  "+<!-- ci-watch run=12 attempt=1 -->" "+MAIL rfailed@nios.net" \
+  "+<!-- ci-watch run=12 attempt=1 -->" "+MAIL rfailed@docenta.ai" \
+  "+FROM ci@docenta.ai" "+RELAY smtp://smtp.resend.com:587" "+LOGIN resend:re_secret" \
   "+| **Workflow** | \`PR Fast CI\` |" "+| **Commit** | [\`0123456\`](https://github.com/o/r/commit/0123456789abcdef) |"
 
 fresh
@@ -208,7 +212,7 @@ run 16 "ci" 1 schedule ours | runs
 printf '[{"number":7,"html_url":"https://github.com/o/r/issues/7"}]\n' > "$FIX/open-issue.json"
 watch
 expect "a repeat failure comments on the open issue" 0 \
-  "+POST /repos/o/r/issues/7/comments" "-POST /repos/o/r/issues title=" "-/jobs" "+MAIL rfailed@nios.net"
+  "+POST /repos/o/r/issues/7/comments" "-POST /repos/o/r/issues title=" "-/jobs" "+MAIL rfailed@docenta.ai"
 
 fresh
 run 17 "PR Fast CI" 2 push ours | runs
@@ -239,8 +243,8 @@ expect "a log that cannot be read is reported, not retried" 0 \
 
 fresh
 run 21 "ci" 1 push ours | runs
-smtp_user="" smtp_password="" watch
-expect "without the mail's secrets the issue is filed and the watch fails" 1 \
+resend_key="" watch
+expect "without the mail's key the issue is filed and the watch fails" 1 \
   "+POST /repos/o/r/issues" "-MAIL"
 
 fresh

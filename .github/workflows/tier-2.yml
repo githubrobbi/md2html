@@ -685,7 +685,7 @@ jobs:
 
   # ═══════════════════════════════════════════════════════════════════════════
   # Failure notification lives outside this workflow, in the CI watch
-  # (`.github/workflows/ci-watch.yml`, every half hour).  It runs a
+  # (`.github/workflows/ci-watch.yml`, four times a day).  It runs a
   # transient failure (an HTTP 429, a network blip, a runner-setup
   # fault) again once before it files anything, so this suite files no
   # `ci-failure-tier-2` issue that a green rerun would make stale.
