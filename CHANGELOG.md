@@ -4,6 +4,10 @@ What changed in each version of md2html, newest first. The form is [Keep a Chang
 
 ## [Unreleased]
 
+### Development
+
+- The CI watch runs four times a day instead of twice an hour, and mails a failure through Resend from `ci@docenta.ai` to `md2htmlfailed@docenta.ai` (secret `RESEND_API_KEY`) instead of through Gmail's SMTP to a nios.net address: nios.net's DMARC refuses Gmail as a sender, and its forwarding dropped the mail.
+
 ## [0.8.7] - 2026-11-27
 
 ### Added

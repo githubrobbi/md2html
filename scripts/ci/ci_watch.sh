@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 # Copyright (c) 2026 Sky, LLC.
 #
-# The CI watch, run every half hour by `.github/workflows/ci-watch.yml`.
+# The CI watch, run four times a day by `.github/workflows/ci-watch.yml`.
 # It reads the workflow runs of the last day that ended in failure and
 # answers each once:
 #
@@ -16,7 +16,7 @@
 #      start (a pull request's author sees their own checks) gets a
 #      tracking issue, labelled for its workflow and `ci-failure`, or a
 #      comment on the open one of that label, and a mail to
-#      <repository>failed@nios.net.
+#      <repository>failed@docenta.ai.
 #
 # Deciding before filing means a transient failure never files an issue
 # that a green rerun would make stale.  The issue or comment carries the
@@ -31,10 +31,10 @@
 # and issues, through the API.
 #
 # Environment: GH_REPO (owner/name), GH_TOKEN (actions: write, issues:
-# write), ASSIGNEE (who the issue is assigned to), SMTP_USER and
-# SMTP_PASSWORD (the mail; without them the issue is filed and the run
-# fails, for a channel that does not deliver is not one), WINDOW_HOURS
-# (how far back, 24 by default).
+# write), ASSIGNEE (who the issue is assigned to), RESEND_API_KEY (the
+# mail, a sending key of Resend's for docenta.ai; without it the issue
+# is filed and the run fails, for a channel that does not deliver is not
+# one), WINDOW_HOURS (how far back, 24 by default).
 #
 # Exit 0 when every failure was answered, 1 when a rerun, an issue or a
 # mail failed (each attempted all the same), 2 when the environment is
@@ -140,21 +140,30 @@ rerun_if_transient() {
   return 1
 }
 
-# The mail for one failure: from the account that owns the app password
-# (nios.net's DMARC admits only its own relay as a sender) to
-# <repository>failed@nios.net, by plain SMTP.
+# The sender of every mail.
+MAIL_FROM=ci@docenta.ai
+
+# The mail for one failure, to <repository>failed@docenta.ai, through
+# Resend's SMTP relay from ci@docenta.ai: docenta.ai is the domain
+# verified at Resend (its DKIM key `resend._domainkey`, its SPF on
+# `send.docenta.ai`), so the mail passes DMARC.  Not Gmail's SMTP:
+# nios.net's DMARC admits only its own IONOS relay as a sender.  The
+# recipient is on docenta.ai, whose catch-all Cloudflare forwards
+# straight to the owner's Gmail: a nios.net address goes on through
+# IONOS's forwarding, which dropped Resend's mail when it was tried
+# (2026-11-29).
 mail_failure() {
   local subject="$1" text="$2" repo to message
   repo="${GH_REPO#*/}"
-  to="${repo,,}failed@nios.net"
-  if [[ -z "${SMTP_USER:-}" || -z "${SMTP_PASSWORD:-}" ]]; then
-    printf '::error::NOTIFY_SMTP_USER / NOTIFY_SMTP_PASSWORD are not set; no mail was sent for: %s\n' "$subject"
+  to="${repo,,}failed@docenta.ai"
+  if [[ -z "${RESEND_API_KEY:-}" ]]; then
+    printf '::error::RESEND_API_KEY is not set; no mail was sent for: %s\n' "$subject"
     failures=$((failures + 1))
     return
   fi
   message="$scratch/mail"
   {
-    printf 'From: %s CI <%s>\r\n' "$repo" "$SMTP_USER"
+    printf 'From: %s CI <%s>\r\n' "$repo" "$MAIL_FROM"
     printf 'To: %s\r\n' "$to"
     printf 'Subject: [%s] %s\r\n' "$repo" "$subject"
     printf 'Date: %s\r\n' "$(date -R)"
@@ -162,9 +171,9 @@ mail_failure() {
     printf '%s\r\n' "$text"
   } > "$message"
   if curl --silent --show-error --fail --ssl-reqd \
-      --url 'smtp://smtp.gmail.com:587' \
-      --user "$SMTP_USER:$SMTP_PASSWORD" \
-      --mail-from "$SMTP_USER" --mail-rcpt "$to" \
+      --url 'smtp://smtp.resend.com:587' \
+      --user "resend:$RESEND_API_KEY" \
+      --mail-from "$MAIL_FROM" --mail-rcpt "$to" \
       --upload-file "$message"; then
     printf '   mailed %s\n' "$to"
   else
