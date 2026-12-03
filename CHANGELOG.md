@@ -4,6 +4,15 @@ What changed in each version of md2html, newest first. The form is [Keep a Chang
 
 ## [Unreleased]
 
+### Added
+
+- A heading its author keeps out of a table of contents stays out of the page's outline: `<!-- omit in toc -->` or `<!-- omit from toc -->` at the end of the heading's line, or alone on the line right above it, as the Visual Studio Code extension Markdown All in One reads it (the same two comments, letter for letter, in the same two places). The heading stays on the page with the anchor GitHub gives it, and the search finds it. A chapter kept out takes its sections with it, since the outline lists a section under its chapter. While such a section is read, the outline goes on marking the last listed heading above it.
+
+### Fixed
+
+- A title or a heading that ends in an HTML comment (`# Title <!-- omit in toc -->`) no longer keeps the space before the comment: the page's `<title>`, its first heading, the outline and the search's section names end in the last word.
+- A heading inside a quote or a list is not in the outline; scrolling past one cleared the outline's mark and left the bar naming an earlier section. The last listed heading stays marked.
+
 ### Development
 
 - The CI watch runs four times a day instead of twice an hour, and mails a failure through Resend from `ci@docenta.ai` to `md2htmlfailed@docenta.ai` (secret `RESEND_API_KEY`) instead of through Gmail's SMTP to a nios.net address: nios.net's DMARC refuses Gmail as a sender, and its forwarding dropped the mail.

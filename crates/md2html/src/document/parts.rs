@@ -125,7 +125,12 @@ impl Doc<'_> {
             html: inline::HtmlMode::Safe,
             math: false,
         };
-        Some(inline::plain(&inline::parse(&heading.text, &env)))
+        // A comment at the title's end leaves the space before it.
+        Some(
+            inline::plain(&inline::parse(&heading.text, &env))
+                .trim()
+                .to_owned(),
+        )
     }
 
     /// What the article is rendered with.

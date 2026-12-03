@@ -52,7 +52,10 @@ crumb.textContent=sec?ch+'  ›  '+sec:ch;within(a.closest('nav.toc'),a);}
 function within(box,el){if(!box||!el||box.scrollHeight<=box.clientHeight)return;
 var r=el.getBoundingClientRect(),b=box.getBoundingClientRect();
 if(r.top<b.top)box.scrollTop-=b.top-r.top+8;else if(r.bottom>b.bottom)box.scrollTop+=r.bottom-b.bottom+8;}
-function spy(){var y=scrollY+120,best=null;for(var i=0;i<heads.length;i++){if(heads[i].offsetTop<=y)best=heads[i];else break;}mark(best||heads[0]);}
+// A heading the outline does not list (its author left it out, or it stands
+// in a quote) marks nothing: the last listed one above it stays marked.
+var listed=heads.filter(function(h){return links[h.id];});
+function spy(){var y=scrollY+120,best=null;for(var i=0;i<listed.length;i++){if(listed[i].offsetTop<=y)best=listed[i];else break;}mark(best||listed[0]);}
 addEventListener('scroll',spy,{passive:true});addEventListener('load',spy);spy();
 // The language switch. Another version keeps the reader's place (the n-th
 // heading: a translation keeps the chapters); the reader's own browser, where

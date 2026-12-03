@@ -16,6 +16,7 @@ mod markdown;
 mod measure;
 mod money;
 mod names;
+mod outline;
 mod reading;
 mod spans;
 mod structure;

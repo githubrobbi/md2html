@@ -14,11 +14,61 @@ use crate::text::{esc, plain, put};
 /// A block of the article, with the anchor planned for it if it is a
 /// heading.
 enum Planned<'blocks> {
-    /// A heading and its anchor.
-    Heading(&'blocks Heading, String),
+    /// A heading, its anchor, and whether its author lists it.
+    Heading {
+        /// The heading.
+        heading: &'blocks Heading,
+        /// Its anchor.
+        id: String,
+        /// What its author says of the outline.
+        listing: Listing,
+    },
     /// Any other block.
     Other(&'blocks Block),
 }
+
+/// Whether a heading stands in the outline.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Listing {
+    /// It does, when its level has a place there.
+    Listed,
+    /// Its author left it out ([`OMIT_MARKS`]), or left out the chapter it
+    /// is a section of.
+    Omitted,
+}
+
+impl Listing {
+    /// What the author says of `heading`, with `above` the block before it.
+    ///
+    /// The mark ends the heading's line, or stands alone on the line right
+    /// above it: the two places the editor that writes it reads it from.
+    fn of(heading: &Heading, above: Option<&Block>) -> Self {
+        let ends_with_mark = OMIT_MARKS.iter().any(|mark| heading.text.ends_with(mark));
+        let mark_above = matches!(above, Some(Block::Html(html))
+            if OMIT_MARKS.contains(&html.text.trim_end())
+                && html.line.checked_add(1) == Some(heading.line));
+        if ends_with_mark || mark_above {
+            Self::Omitted
+        } else {
+            Self::Listed
+        }
+    }
+
+    /// This listing for a section of a chapter listed as `chapter` says:
+    /// a chapter left out takes its sections with it, since the outline
+    /// has a section only under its chapter.
+    const fn under(self, chapter: Self) -> Self {
+        match chapter {
+            Self::Listed => self,
+            Self::Omitted => Self::Omitted,
+        }
+    }
+}
+
+/// The comments that keep a heading out of a table of contents, as the
+/// Visual Studio Code extension Markdown All in One reads them: the older
+/// spelling and the newer one, letter for letter.
+const OMIT_MARKS: [&str; 2] = ["<!-- omit in toc -->", "<!-- omit from toc -->"];
 
 /// A chapter of the reading guide that a card points at: `## 3. Tables`.
 struct Numbered {
@@ -60,6 +110,8 @@ struct Walk {
     hero_open: bool,
     /// The chapter being walked.
     chapter: Chapter,
+    /// Whether that chapter stands in the outline.
+    listing: Listing,
 }
 
 impl Renderer<'_, '_> {
@@ -90,10 +142,15 @@ impl Renderer<'_, '_> {
             shift,
             hero_open: true,
             chapter: Chapter::Plain,
+            listing: Listing::Listed,
         };
         for part in planned {
             match part {
-                Planned::Heading(heading, id) => self.walk_heading(heading, &id, &mut walk),
+                Planned::Heading {
+                    heading,
+                    id,
+                    listing,
+                } => self.walk_heading(heading, &id, listing, &mut walk),
                 Planned::Other(block) => self.walk_block(block, &numbered, &mut walk),
             }
         }
@@ -113,8 +170,10 @@ impl Renderer<'_, '_> {
         shift: u8,
     ) -> (Vec<Planned<'blocks>>, Vec<Numbered>) {
         let mut numbered = Vec::new();
+        let mut above = None;
         let planned = body
             .map(|block| {
+                let before = above.replace(block);
                 let Block::Heading(heading) = block else {
                     return Planned::Other(block);
                 };
@@ -132,7 +191,11 @@ impl Renderer<'_, '_> {
                         });
                     }
                 }
-                Planned::Heading(heading, id)
+                Planned::Heading {
+                    heading,
+                    id,
+                    listing: Listing::of(heading, before),
+                }
             })
             .collect();
         (planned, numbered)
@@ -143,7 +206,10 @@ impl Renderer<'_, '_> {
         let title_html = match title {
             Some(heading) => {
                 let nodes = self.parse(&heading.text);
+                // A comment at the title's end leaves the space before it.
                 self.inline(&nodes, super::Links::Own, Own::heading(Level::ONE))
+                    .trim_end()
+                    .to_owned()
             }
             None => esc(&self.inp.title),
         };
@@ -174,15 +240,19 @@ impl Renderer<'_, '_> {
     }
 
     /// A heading of the body: a new chapter, unless the chapter is skipped.
-    fn walk_heading(&mut self, heading: &Heading, id: &str, walk: &mut Walk) {
+    fn walk_heading(&mut self, heading: &Heading, id: &str, listing: Listing, walk: &mut Walk) {
         self.line = heading.line;
         let level = heading.level.down(walk.shift);
         let nodes = self.parse(&heading.text);
-        let shown = crate::inline::plain(&nodes);
+        // A comment at the heading's end leaves the space before it.
+        let words = crate::inline::plain(&nodes);
+        let shown = words.trim();
         if level == Level::TWO {
-            walk.chapter = Chapter::of(&shown);
+            walk.chapter = Chapter::of(shown);
+            walk.listing = listing;
         } else if level < Level::TWO {
             walk.chapter = Chapter::Plain;
+            walk.listing = Listing::Listed;
         }
         if heading.style == HeadingStyle::Setext
             && level == Level::TWO
@@ -194,7 +264,7 @@ impl Renderer<'_, '_> {
             return;
         }
         self.close_hero(walk);
-        self.heading(level, &nodes, &shown, id);
+        self.heading(level, &nodes, shown, id, listing.under(walk.listing));
     }
 
     /// A block of the body other than a heading.
@@ -239,28 +309,36 @@ impl Renderer<'_, '_> {
         put!(self.art.out, "<p class=\"lead\">{lead}</p></header>");
     }
 
-    /// A heading: into the article with its anchor, into the outline, and a
-    /// new section for the search.
-    fn heading(&mut self, level: Level, nodes: &[Node], shown: &str, id: &str) {
+    /// A heading: into the article with its anchor, into the outline when
+    /// it is listed, and a new section for the search either way.
+    fn heading(&mut self, level: Level, nodes: &[Node], shown: &str, id: &str, listing: Listing) {
         let own = Own::heading(level);
         if let Some(name) = own.name() {
             self.balance.own_start(name, &mut self.art.out);
         }
-        let html = self.inline(nodes, super::Links::Own, own);
+        let written = self.inline(nodes, super::Links::Own, own);
+        let html = written.trim_end();
         let text = esc(shown);
         if level == Level::TWO {
             self.linker.next_chapter();
             shown.clone_into(&mut self.chapter);
             if self.sub_open {
                 self.art.contents.push_str("</ol></li>");
+                self.sub_open = false;
             }
-            put!(
-                self.art.contents,
-                "<li><a href=\"#{id}\">{text}</a><ol class=\"sub\">"
-            );
-            self.sub_open = true;
-        } else if level == Level::THREE {
-            put!(self.art.contents, "<li><a href=\"#{id}\">{text}</a></li>");
+        }
+        match (listing, level) {
+            (Listing::Listed, Level::TWO) => {
+                put!(
+                    self.art.contents,
+                    "<li><a href=\"#{id}\">{text}</a><ol class=\"sub\">"
+                );
+                self.sub_open = true;
+            }
+            (Listing::Listed, Level::THREE) => {
+                put!(self.art.contents, "<li><a href=\"#{id}\">{text}</a></li>");
+            }
+            (Listing::Listed | Listing::Omitted, _) => {}
         }
         if level <= Level::THREE {
             self.art.sections.push(Section {
