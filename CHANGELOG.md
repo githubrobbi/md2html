@@ -4,6 +4,8 @@ What changed in each version of md2html, newest first. The form is [Keep a Chang
 
 ## [Unreleased]
 
+## [0.8.8] - 2026-12-03
+
 ### Added
 
 - A heading its author keeps out of a table of contents stays out of the page's outline: `<!-- omit in toc -->` or `<!-- omit from toc -->` at the end of the heading's line, or alone on the line right above it, as the Visual Studio Code extension Markdown All in One reads it (the same two comments, letter for letter, in the same two places). The heading stays on the page with the anchor GitHub gives it, and the search finds it. A chapter kept out takes its sections with it, since the outline lists a section under its chapter. While such a section is read, the outline goes on marking the last listed heading above it.
@@ -472,7 +474,8 @@ A full Markdown reader under the same page.
 
 See the git history.
 
-[Unreleased]: https://github.com/githubrobbi/md2html/compare/v0.8.7...HEAD
+[Unreleased]: https://github.com/githubrobbi/md2html/compare/v0.8.8...HEAD
+[0.8.8]: https://github.com/githubrobbi/md2html/compare/v0.8.7...v0.8.8
 [0.8.7]: https://github.com/githubrobbi/md2html/compare/v0.8.6...v0.8.7
 [0.8.6]: https://github.com/githubrobbi/md2html/compare/v0.8.5...v0.8.6
 [0.8.5]: https://github.com/githubrobbi/md2html/compare/v0.8.4...v0.8.5
