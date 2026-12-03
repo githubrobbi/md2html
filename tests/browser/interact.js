@@ -110,6 +110,22 @@ function check(name, ok, detail) { if (!ok) failures++; results.push((ok ? 'PASS
     await page.waitForTimeout(150);
     check('the outline marks where the reader is', await page.evaluate(() => !!document.querySelector('nav.toc a.on[aria-current]')));
     check('the bar names the chapter', (await page.textContent('#crumb')).trim().length > 0);
+    // A heading the outline does not list (its author left it out) marks
+    // nothing: the last listed heading above it stays marked.
+    const lastListed = await page.evaluate(() => {
+      const listed = new Set([...document.querySelectorAll('nav.toc a[href^="#"]')].map(a => a.getAttribute('href').slice(1)));
+      const heads = [...document.querySelectorAll('article h2[id],article h3[id]')];
+      const at = heads.findIndex((h, i) => !listed.has(h.id) && heads.slice(0, i).some(p => listed.has(p.id)));
+      if (at < 0) return null;
+      window.scrollTo(0, heads[at].offsetTop - 60);
+      return heads.slice(0, at).reverse().find(p => listed.has(p.id)).id;
+    });
+    if (lastListed) {
+      await page.waitForTimeout(150);
+      const marked = await page.evaluate(() => { const a = document.querySelector('nav.toc a[aria-current]'); return a ? a.getAttribute('href') : ''; });
+      check('at an unlisted heading the outline marks the last listed one', marked === '#' + lastListed, marked + ' for #' + lastListed);
+      check('and the bar names it', (await page.textContent('#crumb')).trim().length > 0);
+    }
   }
 
   // A figure.

@@ -99,6 +99,7 @@ Everything CommonMark has, and what GitHub adds to it:
 | `# Title` | the page title; the paragraph after it becomes the lead |
 | `## Chapter`, `### Section` | chapters and sections, listed in the outline |
 | `#### Smaller` to `######` | smaller headings, not in the outline |
+| `## Chapter <!-- omit in toc -->` | a chapter or a section kept out of the outline |
 | `**bold**`, `*italic*`, `***both***`, `~~struck~~`, `` `code` `` | bold, italic, both, struck, inline code |
 | `[text](url "title")`, `[text][ref]`, `<https://…>`, a bare `https://…` | links |
 | `- item`, `1. item`, nested by indenting | lists, nested up to 64 levels deep (lists and quotes together) |
@@ -141,6 +142,8 @@ None of these is required. Each one is ordinary Markdown that also reads well as
 **Several top-level headings.** A document that uses `#` for its chapters gets the first one as its title and the others as chapters.
 
 **Lines that are skipped.** HTML comments and a chapter called `Contents` are left out: the outline is the contents.
+
+**Headings kept out of the outline.** `<!-- omit in toc -->` (or `<!-- omit from toc -->`) at the end of a heading's line, or alone on the line right above it, keeps that heading out of the outline. It is the comment the Visual Studio Code extension Markdown All in One reads for the table of contents it writes, in the same two places and letter for letter, so a document says it once. The heading stays on the page with its anchor, and the search finds it; a chapter kept out takes its sections with it.
 
 ## 6. Settings
 

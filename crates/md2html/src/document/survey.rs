@@ -86,7 +86,10 @@ impl Survey {
             | Block::Table(_)
             | Block::Math(_) => None,
         });
-        first.map_or_else(|| self.stem.clone(), |heading| self.plain(&heading.text))
+        first.map_or_else(
+            || self.stem.clone(),
+            |heading| self.plain(&heading.text).trim().to_owned(),
+        )
     }
 
     /// What the page's settings say of handbooks.
