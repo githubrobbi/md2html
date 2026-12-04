@@ -4,6 +4,8 @@ What changed in each version of md2html, newest first. The form is [Keep a Chang
 
 ## [Unreleased]
 
+## [0.8.10] - 2026-12-04
+
 ### Added
 
 - A page can name the picture a link to it shows where the link is shared (a chat, a social network): `image: https://example.com/card.png` in the front matter, or `--set image=...`, writes the page's `og:image` and `twitter:card` (`summary_large_image`) beside the title and description it already gives a preview. The value is a full address on the web, starting with `https://` or `http://`: the service that shows the preview fetches the picture, and a page does not know the address it will be served at. Anything else is a warning in the front matter (where `image` was an unknown setting before, a warning too) and ends the run with 64 on the command line, and the page names no picture. The page itself never loads the picture, with or without `csp`, and a page without the setting is the same bytes as before.
@@ -488,7 +490,8 @@ A full Markdown reader under the same page.
 
 See the git history.
 
-[Unreleased]: https://github.com/githubrobbi/md2html/compare/v0.8.9...HEAD
+[Unreleased]: https://github.com/githubrobbi/md2html/compare/v0.8.10...HEAD
+[0.8.10]: https://github.com/githubrobbi/md2html/compare/v0.8.9...v0.8.10
 [0.8.9]: https://github.com/githubrobbi/md2html/compare/v0.8.8...v0.8.9
 [0.8.8]: https://github.com/githubrobbi/md2html/compare/v0.8.7...v0.8.8
 [0.8.7]: https://github.com/githubrobbi/md2html/compare/v0.8.6...v0.8.7

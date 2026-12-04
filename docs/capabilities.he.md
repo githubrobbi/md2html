@@ -3,13 +3,13 @@ title: md2html, כל מה שהוא עושה
 description: md2html הופך Markdown לדף אינטרנט אחד, שלם ועצמאי, עם תוכן עניינים, חיפוש, ערכות צבעים, מילון מונחים, תרשימים, מתמטיקה, ממשק בשבע־עשרה שפות, עותקי PDF ו־EPUB, ודפים שמתעדכנים מעצמם. הדף הזה מראה את כל זה, והוא נוצר באמצעותו.
 brand: md2html
 kicker: יכולות
-version: 0.8.9
+version: 0.8.10
 date: 2026-12-04
-footer: נכתב ב־Markdown והופק על ידי **md2html 0.8.9** עצמו, עם כל צילום מסך, תרשים ונוסחה בתוך הקובץ האחד הזה.
+footer: נכתב ב־Markdown והופק על ידי **md2html 0.8.10** עצמו, עם כל צילום מסך, תרשים ונוסחה בתוך הקובץ האחד הזה.
 csp: true
 embed: true
 translated_from: capabilities.md
-source_sha256: 3fac441ec0457e5d79439a3a72468fe508097a54bf2a8df2f75327bdaaddfdca
+source_sha256: 6f67d1e385cacd5f20a5a3198cc98aa4ad6ef855f4b45f2aeb2dc804fa923bca
 ---
 
 # md2html, כל מה שהוא עושה
@@ -39,7 +39,7 @@ md2html הופך קובץ Markdown לדף אינטרנט אחד שאינו צר�
 ההתקנה היא בעזרת המתקין של Rust עצמו, מקוד המקור:
 
 ```console
-$ cargo install --git https://github.com/githubrobbi/md2html --tag v0.8.9 md2html --locked
+$ cargo install --git https://github.com/githubrobbi/md2html --tag v0.8.10 md2html --locked
 $ md2html notes.md
 md2html: notes.md -> notes.html (68504 bytes, 9 glossary terms, 0 of them shared)
 ```
@@ -360,9 +360,9 @@ title: md2html, everything it does
 description: md2html turns Markdown into one complete, self-contained web page ...
 brand: md2html
 kicker: Capabilities
-version: 0.8.9
+version: 0.8.10
 date: 2026-11-23
-footer: Written in Markdown and rendered by **md2html 0.8.9** itself ...
+footer: Written in Markdown and rendered by **md2html 0.8.10** itself ...
 csp: true      # only this page's own code may run
 embed: true    # the screenshots are inside the page
 ---
