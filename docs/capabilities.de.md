@@ -9,7 +9,7 @@ footer: In Markdown geschrieben und von **md2html 0.8.9** selbst gerendert, mit 
 csp: true
 embed: true
 translated_from: capabilities.md
-source_sha256: 528fc0b599554ace01a3a6b44bfa5bdf7f912ef8e637799a515ea96b96fc5c4a
+source_sha256: 3fac441ec0457e5d79439a3a72468fe508097a54bf2a8df2f75327bdaaddfdca
 ---
 
 # md2html, alles, was es kann
@@ -370,7 +370,7 @@ embed: true    # the screenshots are inside the page
 
 | Einstellung | Was sie bewirkt |
 |:--|:--|
-| `title`, `description`, `author` | der Titel und die Meta-Tags für Linkvorschauen |
+| `title`, `description`, `author`, `image` | der Titel und die Meta-Tags für Linkvorschauen |
 | `lang` | die Sprache: die eigenen Wörter und die Datumsangaben der Seite in jeder der siebzehn (`ja-Hira` ist Japanisch in Kana, `zh-Hant` Chinesisch in traditionellen Schriftzeichen, `yue` Kantonesisch) |
 | `translated_from`, `source_sha256` | für eine Übersetzung: ihr Original und der Fingerabdruck des Originals zum Zeitpunkt der Übersetzung |
 | `currency`, `rates` | die Währung der Beträge der Seite und eine Datei mit den Wechselkursen eines Tages: ein Währungsschalter in der Leiste |

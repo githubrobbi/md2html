@@ -368,7 +368,7 @@ embed: true    # the screenshots are inside the page
 
 | Setting | What it does |
 |:--|:--|
-| `title`, `description`, `author` | the title, and the meta tags for link previews |
+| `title`, `description`, `author`, `image` | the title, and the meta tags for link previews |
 | `lang` | the language: the page's own words and dates in any of the seventeen (`ja-Hira` is Japanese in kana, `zh-Hant` Chinese in traditional characters, `yue` Cantonese) |
 | `translated_from`, `source_sha256` | for a translation: its original, and the original's fingerprint when it was translated |
 | `currency`, `rates` | the currency the page's amounts are in, and a file of one day's exchange rates: a currency switch in the bar |

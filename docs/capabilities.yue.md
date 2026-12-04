@@ -9,7 +9,7 @@ footer: 用 Markdown 寫，由 **md2html 0.8.9** 自己轉出嚟，每張截圖�
 csp: true
 embed: true
 translated_from: capabilities.md
-source_sha256: 528fc0b599554ace01a3a6b44bfa5bdf7f912ef8e637799a515ea96b96fc5c4a
+source_sha256: 3fac441ec0457e5d79439a3a72468fe508097a54bf2a8df2f75327bdaaddfdca
 ---
 
 # md2html 識做嘅所有嘢
@@ -370,7 +370,7 @@ embed: true    # the screenshots are inside the page
 
 | 設定 | 作用 |
 |:--|:--|
-| `title`、`description`、`author` | 標題，同埋連結預覽用嘅 meta 標籤 |
+| `title`、`description`、`author`、`image` | 標題，同埋連結預覽用嘅 meta 標籤 |
 | `lang` | 語言：頁面自己嘅字眼同日期，可以係十七種語言入面任何一種（`ja-Hira` 係淨係用假名寫嘅日文，`zh-Hant` 係繁體字中文，`yue` 係粵語） |
 | `translated_from`、`source_sha256` | 用喺譯本：佢嘅原文，同埋翻譯嗰陣原文嘅指紋 |
 | `currency`、`rates` | 頁面金額嘅貨幣，同一日匯率嘅檔案：工具列上面嘅貨幣開關 |

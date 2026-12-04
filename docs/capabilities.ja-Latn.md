@@ -9,7 +9,7 @@ footer: Markdown de kaki, **md2html 0.8.9** jishin de henkan shimashita. Sukurī
 csp: true
 embed: true
 translated_from: capabilities.md
-source_sha256: 528fc0b599554ace01a3a6b44bfa5bdf7f912ef8e637799a515ea96b96fc5c4a
+source_sha256: 3fac441ec0457e5d79439a3a72468fe508097a54bf2a8df2f75327bdaaddfdca
 ---
 
 # md2html no dekiru koto subete
@@ -370,7 +370,7 @@ embed: true    # the screenshots are inside the page
 
 | Settei | Kinō |
 |:--|:--|
-| `title`, `description`, `author` | taitoru to, rinku no purebyū-yō no meta tagu |
+| `title`, `description`, `author`, `image` | taitoru to, rinku no purebyū-yō no meta tagu |
 | `lang` | gengo: pēji jitai no kotoba to hizuke o, jūnana no gengo no dore de mo hyōji (`ja-Hira` wa kana dake de kaita Nihongo, `zh-Hant` wa hantaiji no Chūgokugo, `yue` wa Kantongo) |
 | `translated_from`, `source_sha256` | hon'yaku no baai: sono genpon to, hon'yaku shita jiten de no genpon no fingāpurinto |
 | `currency`, `rates` | pēji no kingaku no tsūka to, ichinichi-bun no kawase rēto no fairu: bā ni tsūka no suitchi ga tsukimasu |

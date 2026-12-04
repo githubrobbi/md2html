@@ -9,7 +9,7 @@ footer: Markdown で書き、**md2html 0.8.9** 自身で変換しました。ス
 csp: true
 embed: true
 translated_from: capabilities.md
-source_sha256: 528fc0b599554ace01a3a6b44bfa5bdf7f912ef8e637799a515ea96b96fc5c4a
+source_sha256: 3fac441ec0457e5d79439a3a72468fe508097a54bf2a8df2f75327bdaaddfdca
 ---
 
 # md2html にできること、そのすべて
@@ -370,7 +370,7 @@ embed: true    # the screenshots are inside the page
 
 | 設定 | 働き |
 |:--|:--|
-| `title`, `description`, `author` | タイトルと、リンクのプレビュー用のメタタグ |
+| `title`, `description`, `author`, `image` | タイトルと、リンクのプレビュー用のメタタグ |
 | `lang` | 言語。ページ自身の文言と日付を、17 の言語のいずれかにします（`ja-Hira` はかなだけの日本語、`zh-Hant` は繁体字の中国語、`yue` は広東語） |
 | `translated_from`, `source_sha256` | 翻訳の場合に、その原文と、翻訳した時点の原文のフィンガープリント |
 | `currency`、`rates` | ページの金額の通貨と、一日分の為替レートのファイル。バーに通貨スイッチが付きます |

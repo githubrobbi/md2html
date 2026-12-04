@@ -9,7 +9,7 @@ footer: Markdown で かいて、**md2html 0.8.9** じしんで かえました�
 csp: true
 embed: true
 translated_from: capabilities.md
-source_sha256: 528fc0b599554ace01a3a6b44bfa5bdf7f912ef8e637799a515ea96b96fc5c4a
+source_sha256: 3fac441ec0457e5d79439a3a72468fe508097a54bf2a8df2f75327bdaaddfdca
 ---
 
 # md2html に できる こと ぜんぶ
@@ -370,7 +370,7 @@ embed: true    # the screenshots are inside the page
 
 | せってい | する こと |
 |:--|:--|
-| `title`, `description`, `author` | だいめいと、リンクの プレビューの ための メタタグ |
+| `title`, `description`, `author`, `image` | だいめいと、リンクの プレビューの ための メタタグ |
 | `lang` | げんご。ページ じしんの ことばと ひづけを、17の げんごの どれかに します（`ja-Hira` は かなだけの にほんご、`zh-Hant` は はんたいじの ちゅうごくご、`yue` は カントンご） |
 | `translated_from`, `source_sha256` | ほんやくの とき、その もとの ぶんと、ほんやく した ときの もとの ぶんの フィンガープリント |
 | `currency`、`rates` | ページの きんがくの つうかと、いちにちぶんの かわせ レートの ファイル。バーに つうかの スイッチが つきます |

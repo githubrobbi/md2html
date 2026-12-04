@@ -18,7 +18,7 @@ pub(crate) use langs::{Direction, FAMILY, LANGS, Lang, direction, lang_info};
 pub(crate) use money::{Currency, Rates};
 pub(crate) use reach::{BookFolder, Reach, Root};
 pub(crate) use settings::{Given, Glance, Settings};
-pub(crate) use values::{Diagrams, Fingerprint, Translations, Ttl};
+pub(crate) use values::{Diagrams, Fingerprint, PreviewImage, Translations, Ttl};
 pub(crate) use words::{SearchKeys, Ui, all_ui, lowercase_is, ui};
 
 #[cfg(test)]

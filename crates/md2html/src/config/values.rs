@@ -9,7 +9,7 @@
 
 use core::fmt;
 
-use crate::text::{hex, sha256};
+use crate::text::{Html, SafeUrl, UrlFor, hex, sha256};
 
 /// How Mermaid diagrams are drawn: the `mermaid` setting.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -61,6 +61,49 @@ impl Translations {
         } else {
             Self::Device
         }
+    }
+}
+
+/// The picture a link to the page shows where the link is shared (a chat,
+/// a social network): the `image` setting, an address on the web.
+///
+/// The service that shows the preview fetches the picture from the address
+/// it reads in the page, and a page does not know the address it will be
+/// served at, so only a full address names one: `https://` or `http://`,
+/// then a host.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct PreviewImage(SafeUrl);
+
+impl PreviewImage {
+    /// The setting's value, the spaces around it taken off: a full address
+    /// on the web, its scheme in any case.
+    ///
+    /// # Errors
+    ///
+    /// ``image: `<value>` is not a full address on the web, which starts
+    /// with https:// or http://`` for a value without `https://` or
+    /// `http://` at its start (a path beside the page, `//host/card.png`,
+    /// another scheme) or with no host after it.
+    pub(crate) fn parse(value: &str) -> Result<Self, String> {
+        let address = value.trim();
+        address
+            .split_once("://")
+            .filter(|(scheme, rest)| {
+                (scheme.eq_ignore_ascii_case("https") || scheme.eq_ignore_ascii_case("http"))
+                    && !rest.is_empty()
+                    && !rest.starts_with(['/', '?', '#'])
+            })
+            .and_then(|_| SafeUrl::check(address, UrlFor::Link))
+            .map(Self)
+            .ok_or_else(|| {
+                format!("image: `{address}` is not a full address on the web, which starts with https:// or http://")
+            })
+    }
+
+    /// The address as an attribute's value.
+    #[must_use]
+    pub(crate) fn attr(&self) -> Html {
+        self.0.attr()
     }
 }
 
@@ -149,7 +192,7 @@ impl fmt::Display for Ttl {
 
 #[cfg(test)]
 mod tests {
-    use super::{Diagrams, Fingerprint, Translations, Ttl};
+    use super::{Diagrams, Fingerprint, PreviewImage, Translations, Ttl};
 
     /// Each value is read once, in any case and with spaces around it.
     ///
@@ -177,5 +220,57 @@ mod tests {
         assert_eq!(Ttl::seconds(100_000).to_string(), "86400");
         assert_eq!(Ttl::parse("30s"), Ok(Some(Ttl::seconds(30))));
         assert_eq!(Ttl::parse("no"), Ok(None));
+    }
+
+    /// A preview's picture is a full address on the web, and nothing else.
+    ///
+    /// # Panics
+    ///
+    /// When an address with `https://` or `http://` and a host is refused,
+    /// in any case of its scheme or with spaces around it; when it is not
+    /// written as an attribute's value, its `&` and quotes escaped; or when
+    /// a path, an address without a scheme or a host, or another scheme is
+    /// taken, or refused with another message than the one that names it.
+    #[test]
+    fn a_preview_image_is_an_address_on_the_web() {
+        for address in [
+            "https://example.com/card.png",
+            "http://example.com/card.png",
+            " HTTPS://Example.com/card.png ",
+            "https://example.com",
+        ] {
+            assert!(PreviewImage::parse(address).is_ok(), "{address}");
+        }
+        assert_eq!(
+            PreviewImage::parse("https://example.com/a card.png?w=1200&h=\"630\"")
+                .map(|image| image.attr().to_string()),
+            Ok(String::from(
+                "https://example.com/a%20card.png?w=1200&amp;h=%22630%22"
+            ))
+        );
+        for refused in [
+            "",
+            "card.png",
+            "/assets/card.png",
+            "../card.png",
+            "//example.com/card.png",
+            "example.com/card.png",
+            "https://",
+            "https:///card.png",
+            "https://?card",
+            "https:example.com/card.png",
+            "ftp://example.com/card.png",
+            "file:///tmp/card.png",
+            "data:image/png;base64,AAAA",
+            "javascript://example.com/%0Aalert(1)",
+        ] {
+            assert_eq!(
+                PreviewImage::parse(refused),
+                Err(format!(
+                    "image: `{refused}` is not a full address on the web, which starts with https:// or http://"
+                )),
+                "{refused}"
+            );
+        }
     }
 }

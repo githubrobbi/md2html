@@ -172,6 +172,7 @@ description: The drawings of each version, to compare.
 | `eyebrow` | the line above the title, instead of file name and date |
 | `date`, `version` | the date shown (`2026-11-21` is written out in the page's language), and a version beside it |
 | `description`, `author` | the page's meta description and author |
+| `image` | the picture a link to the page shows where the link is shared (a chat, a social network): its full address on the web (`https://...`), which the page names and never loads |
 | `footer` | the fine print at the foot; Markdown allowed |
 | `css`, `head` | a stylesheet, or HTML for the head, from a file next to the Markdown |
 | `large` | larger type, for a page read at half a screen |

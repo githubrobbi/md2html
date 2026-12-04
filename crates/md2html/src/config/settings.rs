@@ -9,7 +9,7 @@ use std::path::PathBuf;
 use super::front::FrontMatter;
 use super::money::Currency;
 use super::reach::Root;
-use super::values::{Diagrams, Fingerprint, Translations, Ttl};
+use super::values::{Diagrams, Fingerprint, PreviewImage, Translations, Ttl};
 
 /// Why `mermaid_js` is refused in front matter.
 const SCRIPT_FROM_COMMAND_LINE: &str = "`mermaid_js` names a script that would run in the page; only the command line gives one (--mermaid-js)";
@@ -40,6 +40,8 @@ pub(crate) struct Settings {
     pub(crate) description: Option<String>,
     /// The author, for the meta tags.
     pub(crate) author: Option<String>,
+    /// The picture a link to the page shows where the link is shared.
+    pub(crate) image: Option<PreviewImage>,
     /// The fine print at the foot, Markdown allowed.
     pub(crate) footer: Option<String>,
     /// Larger type.
@@ -118,7 +120,8 @@ impl Settings {
     /// common front matter md2html passes over (`tags`, `layout`, ...), with
     /// the key as it is looked up (`Brand-Link` reads `brand_link`); a
     /// `mermaid` value that is not native, js or code; a `live` value that
-    /// is neither yes, no nor a number of seconds.
+    /// is neither yes, no nor a number of seconds; an `image` that is not
+    /// an address on the web.
     pub(crate) fn set(&mut self, key: &str, value: &str) -> Result<Given, String> {
         let name = key_name(key);
         let text = || Some(value.to_owned());
@@ -134,6 +137,7 @@ impl Settings {
             "version" => give(&mut self.version, text()),
             "description" | "summary" => give(&mut self.description, text()),
             "author" | "authors" => give(&mut self.author, text()),
+            "image" => give(&mut self.image, Some(PreviewImage::parse(value)?)),
             "footer" => give(&mut self.footer, text()),
             "large" => give(&mut self.large, flag()),
             "glossary" | "shared_glossary" => give(&mut self.glossary, flag()),
@@ -201,6 +205,7 @@ impl Settings {
             version: pick(self.version.as_ref(), over.version.as_ref()),
             description: pick(self.description.as_ref(), over.description.as_ref()),
             author: pick(self.author.as_ref(), over.author.as_ref()),
+            image: pick(self.image.as_ref(), over.image.as_ref()),
             footer: pick(self.footer.as_ref(), over.footer.as_ref()),
             large: pick(self.large.as_ref(), over.large.as_ref()),
             glossary: pick(self.glossary.as_ref(), over.glossary.as_ref()),
@@ -312,7 +317,7 @@ fn paths(value: &str) -> impl Iterator<Item = PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::Settings;
-    use crate::config::Ttl;
+    use crate::config::{PreviewImage, Ttl};
 
     /// A known setting is set; an unknown one is named in its error.
     ///
@@ -346,6 +351,34 @@ mod tests {
             assert!(refused.contains("(--root)"), "{key}: {refused}");
         }
         assert_eq!(settings.root, None);
+    }
+
+    /// `image` takes a full address on the web; anything else is refused
+    /// and sets nothing.
+    ///
+    /// # Panics
+    ///
+    /// When an `https://` address is not taken, in any spelling of the key;
+    /// or when a path beside the page is taken, is refused with a message
+    /// that does not name it, or leaves the setting with another value than
+    /// it had.
+    #[test]
+    fn image_takes_an_address_on_the_web() {
+        let mut settings = Settings::default();
+        let card = PreviewImage::parse("https://example.com/card.png").ok();
+        assert!(card.is_some());
+        for key in ["image", "Image", " IMAGE "] {
+            settings.set(key, "https://example.com/card.png").unwrap();
+            assert_eq!(settings.image, card, "{key}");
+        }
+        assert_eq!(
+            settings.set("image", "assets/card.png"),
+            Err(String::from(
+                "image: `assets/card.png` is not a full address on the web, which starts with https:// or http://"
+            ))
+        );
+        assert_eq!(settings.image, card);
+        assert_eq!(Settings::default().image, None);
     }
 
     /// `live` takes yes, no or a number of seconds, held to at least five.

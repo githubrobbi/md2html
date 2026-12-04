@@ -197,6 +197,19 @@ impl<'page> Shell<'page> {
             .as_ref()
             .map(|name| format!("<meta name=\"author\" content=\"{}\">", esc(name)))
             .unwrap_or_default();
+        // A link's preview takes its picture from the address the page
+        // names; the page itself never loads it.
+        let image = meta
+            .image
+            .as_ref()
+            .map(|image| {
+                format!(
+                    "<meta property=\"og:image\" content=\"{}\">\
+<meta name=\"twitter:card\" content=\"summary_large_image\">",
+                    image.attr()
+                )
+            })
+            .unwrap_or_default();
         put!(
             out,
             "\n<!-- Generated from {} by md2html; edit the Markdown, not this page. -->\n\
@@ -205,7 +218,7 @@ impl<'page> Shell<'page> {
 {robots}<meta name=\"generator\" content=\"md2html {VERSION}\">\
 <title>{title}</title><meta name=\"description\" content=\"{description}\">{author}\
 <meta property=\"og:type\" content=\"article\"><meta property=\"og:title\" content=\"{title}\">\
-<meta property=\"og:description\" content=\"{description}\">\
+<meta property=\"og:description\" content=\"{description}\">{image}\
 <meta name=\"color-scheme\" content=\"light dark\">\
 <meta name=\"theme-color\" media=\"(prefers-color-scheme: light)\" content=\"#F6F1EA\">\
 <meta name=\"theme-color\" media=\"(prefers-color-scheme: dark)\" content=\"#0F0D0B\">\

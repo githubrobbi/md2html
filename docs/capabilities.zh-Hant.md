@@ -9,7 +9,7 @@ footer: 以 Markdown 撰寫，由 **md2html 0.8.9** 自己渲染，每張螢幕�
 csp: true
 embed: true
 translated_from: capabilities.md
-source_sha256: 528fc0b599554ace01a3a6b44bfa5bdf7f912ef8e637799a515ea96b96fc5c4a
+source_sha256: 3fac441ec0457e5d79439a3a72468fe508097a54bf2a8df2f75327bdaaddfdca
 ---
 
 # md2html 的所有功能
@@ -370,7 +370,7 @@ embed: true    # the screenshots are inside the page
 
 | 設定 | 作用 |
 |:--|:--|
-| `title`、`description`、`author` | 標題，以及用於連結預覽的 meta 標籤 |
+| `title`、`description`、`author`、`image` | 標題，以及用於連結預覽的 meta 標籤 |
 | `lang` | 語言：頁面本身的介面文字和日期，可為十七種語言中的任何一種（`ja-Hira` 是只用假名書寫的日文，`zh-Hant` 是繁體字中文，`yue` 是粵語） |
 | `translated_from`、`source_sha256` | 用於譯文：它的原文，以及翻譯當時原文的指紋 |
 | `currency`、`rates` | 頁面金額的貨幣，以及一日匯率的檔案：列中的貨幣開關 |

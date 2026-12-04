@@ -9,7 +9,7 @@ footer: Ditulis nganggo Markdown lan dirender déning **md2html 0.8.9** dhéwé,
 csp: true
 embed: true
 translated_from: capabilities.md
-source_sha256: 528fc0b599554ace01a3a6b44bfa5bdf7f912ef8e637799a515ea96b96fc5c4a
+source_sha256: 3fac441ec0457e5d79439a3a72468fe508097a54bf2a8df2f75327bdaaddfdca
 ---
 
 # md2html, kabèh sing bisa dilakoni
@@ -370,7 +370,7 @@ embed: true    # the screenshots are inside the page
 
 | Setèlan | Gunané |
 |:--|:--|
-| `title`, `description`, `author` | irah-irahan, lan tag meta kanggo pratinjau pranala |
+| `title`, `description`, `author`, `image` | irah-irahan, lan tag meta kanggo pratinjau pranala |
 | `lang` | basa: tembung-tembung lan tanggal kaca dhéwé ing salah siji saka pitulas basa (`ja-Hira` iku basa Jepang ing kana, `zh-Hant` basa Tionghoa ing aksara tradhisional, `yue` basa Kanton) |
 | `translated_from`, `source_sha256` | kanggo terjemahan: asliné, lan sidik driji asliné nalika diterjemahaké |
 | `currency`, `rates` | mata dhuwité cacah ing kaca, lan berkas kurs sedina: saklar mata dhuwit ing bilah |

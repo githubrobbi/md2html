@@ -370,6 +370,7 @@ impl Doc<'_> {
             footer,
             description,
             author: settings.author.clone(),
+            image: settings.image.clone(),
             css: page::Style::new(&added.css),
             head: added.head,
             nav,
