@@ -12,6 +12,12 @@ md2html wrote; a file a page links to that is no page (a screenshot the
 README opens in full) is copied beside it. A link that still leads
 nowhere fails the build, so the site never ships a broken link.
 
+A link to the site shows a picture where it is shared (a chat, a social
+network): the card `docs/social-card.png`, copied to the site, and named
+by every page as its `image` (md2html's setting; the page's `og:image`).
+Sources without the card are of a release from before md2html knew the
+setting, and their site is written without it.
+
 usage: pages_site.py MD2HTML SOURCES OUT
   MD2HTML  the md2html binary to write the pages with
   SOURCES  the checkout whose documents become the site
@@ -34,17 +40,24 @@ from urllib.parse import unquote, urlsplit
 # The documents at the root that the site's pages link to, by name.
 ROOT_PAGES = ("CHANGELOG", "SECURITY", "AGENTS", "GOTO")
 
+# Where the site is served, and the picture a link to one of its pages
+# shows where it is shared: a file of the sources, at the same place on
+# the site. A preview finds it only by its full address.
+SITE = "https://githubrobbi.github.io/md2html/"
+CARD = "docs/social-card.png"
+
 # A link that leaves the site: a scheme (`https:`, `data:`, `mailto:`), a
 # fragment of the same page, or a host.
 EXTERNAL = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|#|//)", re.IGNORECASE)
 LINK = re.compile(r'\s(?:href|src)="([^"]+)"')
 
 
-def render(md2html, sources, source, target):
+def render(md2html, sources, source, target, settings):
     """`source` of `sources` (a Markdown file or `docs/`) written by
-    md2html to `target`."""
-    subprocess.run([str(md2html), str(source), "-o", str(target)], cwd=sources, check=True,
-                   stdout=subprocess.DEVNULL)
+    md2html to `target`, with each `key=value` of `settings` set."""
+    options = [word for setting in settings for word in ("--set", setting)]
+    subprocess.run([str(md2html), str(source), "-o", str(target), *options], cwd=sources,
+                   check=True, stdout=subprocess.DEVNULL)
 
 
 def targets(page, out):
@@ -73,11 +86,16 @@ def build(md2html, sources, out):
     """Writes the site of `sources` into `out`; the broken links left, if
     any."""
     out.mkdir(parents=True)
-    render(md2html, sources, "docs", out / "docs")
-    render(md2html, sources, "README.md", out / "index.html")
+    card = sources / CARD
+    settings = [f"image={SITE}{CARD}"] if card.is_file() else []
+    render(md2html, sources, "docs", out / "docs", settings)
+    render(md2html, sources, "README.md", out / "index.html", settings)
     shutil.copyfile(out / "index.html", out / "README.html")
     for name in ROOT_PAGES:
-        render(md2html, sources, f"{name}.md", out / f"{name}.html")
+        render(md2html, sources, f"{name}.md", out / f"{name}.html", settings)
+    if settings:
+        (out / CARD).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(card, out / CARD)
     broken = {}
     for target, page in missing(out).items():
         source = sources / target

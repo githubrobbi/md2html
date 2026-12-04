@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!--
+    md2html social / Open Graph card, 1200x630.
+    Same family as the UFFS and docenta cards: palette and layout follow
+    skyllc-ai.github.io/assets/social/uffs-og-card.svg; the mark is md2html's page icon.
+  -->
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0F0D0B"/>
+      <stop offset="1" stop-color="#1E1B18"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F7B26B"/>
+      <stop offset="1" stop-color="#CE422B"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#F7B26B" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#F7B26B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tileBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E1B18"/>
+      <stop offset="1" stop-color="#0F0D0B"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7B26B"/>
+      <stop offset="0.5" stop-color="#E3782F"/>
+      <stop offset="1" stop-color="#CE422B"/>
+    </linearGradient>
+    <style>
+      text { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- background -->
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+  <circle cx="1120" cy="40" r="360" fill="url(#glow)"/>
+  <rect width="1200" height="6" fill="url(#accentBar)"/>
+  <rect x="1" y="1" width="1198" height="628" fill="none" stroke="#3B332B" stroke-width="2"/>
+
+  <!-- brand mark: md2html's page icon on a tile, 92px -->
+  <g transform="translate(64,46)">
+    <rect x="0" y="0" width="92" height="92" rx="19" ry="19" fill="url(#tileBg)" stroke="#3B332B"/>
+    <g transform="translate(10,10) scale(3)" fill="none" stroke="url(#mark)" stroke-width="2.6" stroke-linecap="round">
+      <path d="M3 12h1.5M7 8.5v7M11 5v14M15 8v8M19 10.5v3"/>
+    </g>
+  </g>
+
+  <!-- wordmark -->
+  <text x="178" y="104" font-size="58" font-weight="800" fill="#F2EDE8" letter-spacing="-1">md2html</text>
+  <text x="181" y="134" font-size="15" font-weight="600" fill="#9A8D82" letter-spacing="3">MARKDOWN · IN · ONE · PAGE · OUT</text>
+  <text x="1136" y="100" font-size="22" fill="#9A8D82" text-anchor="end" class="mono">githubrobbi.github.io/md2html</text>
+
+  <!-- headline -->
+  <text x="62" y="258" font-size="68" font-weight="800" fill="#F2EDE8" letter-spacing="-2">One Markdown file in, one page out.</text>
+  <text x="64" y="306" font-size="26" fill="#9A8D82">A self-contained HTML page with outline, search and themes, plus PDF and EPUB. Built in Rust.</text>
+
+  <!-- proof stat cards -->
+  <g>
+    <rect x="64"  y="348" width="342" height="158" rx="14" fill="#26211C" stroke="#3B332B"/>
+    <rect x="429" y="348" width="342" height="158" rx="14" fill="#26211C" stroke="#3B332B"/>
+    <rect x="794" y="348" width="342" height="158" rx="14" fill="#26211C" stroke="#3B332B"/>
+
+    <text x="92"  y="420" font-size="50" font-weight="800" fill="#CE422B" letter-spacing="-1">652 / 652</text>
+    <text x="92"  y="454" font-size="17" fill="#9A8D82">CommonMark specification</text>
+    <text x="92"  y="478" font-size="17" fill="#9A8D82">examples pass</text>
+
+    <text x="457" y="420" font-size="50" font-weight="800" fill="#CE422B" letter-spacing="-1">0</text>
+    <text x="457" y="454" font-size="17" fill="#9A8D82">dependencies beyond Rust's</text>
+    <text x="457" y="478" font-size="17" fill="#9A8D82">standard library; no unsafe code</text>
+
+    <text x="822" y="420" font-size="50" font-weight="800" fill="#CE422B" letter-spacing="-1">17</text>
+    <text x="822" y="454" font-size="17" fill="#9A8D82">page languages, including</text>
+    <text x="822" y="478" font-size="17" fill="#9A8D82">right-to-left scripts</text>
+  </g>
+
+  <!-- footer: badges + repo -->
+  <g>
+    <rect x="64"  y="556" width="150" height="40" rx="20" fill="#1E1B18" stroke="#3B332B"/>
+    <text x="139" y="582" font-size="18" font-weight="600" fill="#F2EDE8" text-anchor="middle">Rust-native</text>
+    <rect x="228" y="556" width="196" height="40" rx="20" fill="#1E1B18" stroke="#3B332B"/>
+    <text x="326" y="582" font-size="18" font-weight="600" fill="#F2EDE8" text-anchor="middle">MIT or Apache-2.0</text>
+    <rect x="438" y="556" width="132" height="40" rx="20" fill="#1E1B18" stroke="#3B332B"/>
+    <text x="504" y="582" font-size="18" font-weight="600" fill="#F2EDE8" text-anchor="middle">Homebrew</text>
+
+    <text x="1136" y="584" font-size="19" fill="#9A8D82" text-anchor="end" class="mono">github.com/githubrobbi/md2html</text>
+  </g>
+</svg>

@@ -8,8 +8,10 @@
 # front page and keeps its name, the root documents and the handbook are
 # there, a file a page links to is copied beside it, and a link that leads
 # nowhere, or out of the repository, fails the build with its page named;
-# a folder that exists and a failed render are refused. Exit 1 when a case
-# fails.
+# every page names the card a link to the site shows where it is shared,
+# which is on the site, and sources without the card get a site without
+# it; a folder that exists and a failed render are refused. Exit 1 when a
+# case fails.
 
 set -euo pipefail
 
@@ -20,13 +22,15 @@ trap 'rm -rf "${work:?}"' EXIT
 failed=0
 count=0
 
-# md2html's stand-in: `SOURCE -o TARGET` writes one page at TARGET (the
-# handbook's start page inside it for `docs`); the README's links to each
-# path of $LINKS; $FAIL_ON names a source it fails on.
+# md2html's stand-in: `SOURCE -o TARGET [--set key=value]...` writes one
+# page at TARGET (the handbook's start page inside it for `docs`), with a
+# comment for each setting; the README's links to each path of $LINKS;
+# $FAIL_ON names a source it fails on.
 cat > "$work/md2html" <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
 source="$1" target="$3"
+shift 3
 [[ "$source" != "${FAIL_ON:-}" ]] || exit 3
 if [[ "$source" == docs ]]; then
   mkdir -p "$target"
@@ -34,6 +38,11 @@ if [[ "$source" == docs ]]; then
 fi
 {
   printf '<!doctype html><title>%s</title>' "$source"
+  while (( $# > 0 )); do
+    [[ "$1" == --set ]] || exit 4
+    printf '<!-- set %s -->' "$2"
+    shift 2
+  done
   printf '<a href="https://example.org/">out</a><a href="#top">here</a>'
   [[ "$source" == README.md ]] || LINKS=""
   for link in ${LINKS:-}; do
@@ -86,6 +95,35 @@ else
   failed=$((failed + 1))
 fi
 
+site_of
+expect "the card a link to the site shows is on the site" 0 =docs/social-card.png
+card="<!-- set image=https://githubrobbi.github.io/md2html/docs/social-card.png -->"
+unnamed=""
+for page in index.html README.html CHANGELOG.html SECURITY.html AGENTS.html GOTO.html docs/README.html; do
+  grep -qF -- "$card" "$site/$page" || unnamed="$unnamed $page"
+done
+if [[ -z "$unnamed" ]] && cmp -s "$repo/docs/social-card.png" "$site/docs/social-card.png"; then
+  printf '  ✓ every page names the card by its address on the site, and the card is the file\n'
+else
+  printf '  ✗ every page names the card by its address on the site, and the card is the file:%s\n' "${unnamed:- the copy differs}"
+  failed=$((failed + 1))
+fi
+
+# A release from before the card: its sources have none, and its md2html
+# does not know the setting.
+mkdir -p "$work/before-the-card"
+printf '# Before\n' > "$work/before-the-card/README.md"
+status=0
+site="$work/site-before-the-card"
+out="$(python3 "$script" "$work/md2html" "$work/before-the-card" "$site" 2>&1)" || status=$?
+expect "sources without the card get their site" 0 "+pages in" =index.html
+if [[ ! -e "$site/docs/social-card.png" ]] && ! grep -rqF -- "<!-- set " "$site"; then
+  printf '  ✓ and no page of it is given a setting\n'
+else
+  printf '  ✗ and no page of it is given a setting\n'
+  failed=$((failed + 1))
+fi
+
 site_of LINKS="nowhere.html"
 expect "a link to no file fails, with its page named" 1 "+README.html links to nowhere.html" "-pages in"
 
@@ -110,7 +148,7 @@ site="$work/new"
 expect "sources with no README are refused" 2 "+holds no README.md"
 
 if (( failed > 0 )); then
-  printf '❌ %d of %d pages_site cases failed\n' "$failed" "$((count + 3))"
+  printf '❌ %d of %d pages_site cases failed\n' "$failed" "$((count + 6))"
   exit 1
 fi
-printf '✅ pages_site: %d cases passed\n' "$((count + 3))"
+printf '✅ pages_site: %d cases passed\n' "$((count + 6))"
