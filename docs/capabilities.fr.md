@@ -3,13 +3,13 @@ title: md2html, tout ce qu'il fait
 description: md2html transforme du Markdown en une seule page web complète et autonome, avec un plan, la recherche, des thèmes, un glossaire, des diagrammes, des maths, dix-sept langues d'interface, des copies en PDF et en EPUB, et des pages qui se tiennent à jour d'elles-mêmes. Cette page montre tout cela, et elle a été faite avec.
 brand: md2html
 kicker: Capacités
-version: 0.8.8
-date: 2026-12-03
-footer: Écrit en Markdown et rendu par **md2html 0.8.8** lui-même, avec chaque capture d'écran, chaque diagramme et chaque formule dans ce seul fichier.
+version: 0.8.9
+date: 2026-12-04
+footer: Écrit en Markdown et rendu par **md2html 0.8.9** lui-même, avec chaque capture d'écran, chaque diagramme et chaque formule dans ce seul fichier.
 csp: true
 embed: true
 translated_from: capabilities.md
-source_sha256: a7bfab7d31b65ba4d7c21a280f89904015c0bdf1abb9b283cb196e36b051cb7a
+source_sha256: 528fc0b599554ace01a3a6b44bfa5bdf7f912ef8e637799a515ea96b96fc5c4a
 ---
 
 # md2html, tout ce qu'il fait
@@ -39,7 +39,7 @@ md2html transforme un fichier Markdown en une seule page web qui n'a besoin de r
 Installez-le avec l'installateur propre à Rust, à partir des sources :
 
 ```console
-$ cargo install --git https://github.com/githubrobbi/md2html --tag v0.8.8 md2html --locked
+$ cargo install --git https://github.com/githubrobbi/md2html --tag v0.8.9 md2html --locked
 $ md2html notes.md
 md2html: notes.md -> notes.html (68504 bytes, 9 glossary terms, 0 of them shared)
 ```
@@ -360,9 +360,9 @@ title: md2html, everything it does
 description: md2html turns Markdown into one complete, self-contained web page ...
 brand: md2html
 kicker: Capabilities
-version: 0.8.8
+version: 0.8.9
 date: 2026-11-23
-footer: Written in Markdown and rendered by **md2html 0.8.8** itself ...
+footer: Written in Markdown and rendered by **md2html 0.8.9** itself ...
 csp: true      # only this page's own code may run
 embed: true    # the screenshots are inside the page
 ---

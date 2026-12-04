@@ -4,6 +4,8 @@ What changed in each version of md2html, newest first. The form is [Keep a Chang
 
 ## [Unreleased]
 
+## [0.8.9] - 2026-12-04
+
 ### Fixed
 
 - With the text enlarged or reduced from the page's "Aa" control, the outline marked the wrong section: at 150% a section further down the page than the one being read, at 85% an earlier one. The outline measured a heading's place inside the zoomed page and compared it with the window's scroll; it now measures where the heading is drawn in the window.
@@ -478,7 +480,8 @@ A full Markdown reader under the same page.
 
 See the git history.
 
-[Unreleased]: https://github.com/githubrobbi/md2html/compare/v0.8.8...HEAD
+[Unreleased]: https://github.com/githubrobbi/md2html/compare/v0.8.9...HEAD
+[0.8.9]: https://github.com/githubrobbi/md2html/compare/v0.8.8...v0.8.9
 [0.8.8]: https://github.com/githubrobbi/md2html/compare/v0.8.7...v0.8.8
 [0.8.7]: https://github.com/githubrobbi/md2html/compare/v0.8.6...v0.8.7
 [0.8.6]: https://github.com/githubrobbi/md2html/compare/v0.8.5...v0.8.6
