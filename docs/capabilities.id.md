@@ -9,7 +9,7 @@ footer: Ditulis dalam Markdown dan dirender oleh **md2html 0.8.9** sendiri, deng
 csp: true
 embed: true
 translated_from: capabilities.md
-source_sha256: 528fc0b599554ace01a3a6b44bfa5bdf7f912ef8e637799a515ea96b96fc5c4a
+source_sha256: 3fac441ec0457e5d79439a3a72468fe508097a54bf2a8df2f75327bdaaddfdca
 ---
 
 # md2html, semua yang bisa dilakukannya
@@ -370,7 +370,7 @@ embed: true    # the screenshots are inside the page
 
 | Pengaturan | Fungsinya |
 |:--|:--|
-| `title`, `description`, `author` | judul, dan tag meta untuk pratinjau tautan |
+| `title`, `description`, `author`, `image` | judul, dan tag meta untuk pratinjau tautan |
 | `lang` | bahasa: kata-kata dan tanggal halaman itu sendiri dalam salah satu dari tujuh belas bahasa (`ja-Hira` adalah bahasa Jepang dalam kana, `zh-Hant` bahasa Tionghoa dalam aksara tradisional, `yue` bahasa Kanton) |
 | `translated_from`, `source_sha256` | untuk terjemahan: aslinya, dan sidik jari aslinya saat diterjemahkan |
 | `currency`, `rates` | mata uang jumlah di halaman, dan berkas kurs satu hari: pengalih mata uang di bilah |

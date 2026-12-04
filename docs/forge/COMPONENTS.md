@@ -182,7 +182,9 @@ growth is a recipe. Never delete scaffolding to "simplify".**
   front page, `docs/` as md2html's handbook (the capabilities page in all
   seventeen languages among it), and the root documents those pages link
   to; `scripts/release/pages_site.py` writes it and fails on a link that
-  leads nowhere. It builds the release tag's own md2html from the tag's
+  leads nowhere. Every page names the card a link to the site shows
+  where it is shared (`docs/social-card.png`, copied to the site; the
+  setting `image`). It builds the release tag's own md2html from the tag's
   sources, and runs on no pull request and no push: `release.yml`
   dispatches it for each release (with lane:codesign on too, since it
   needs none of the release's files).

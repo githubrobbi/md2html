@@ -9,7 +9,7 @@ footer: Geschreven in Markdown en omgezet door **md2html 0.8.9** zelf, met elke 
 csp: true
 embed: true
 translated_from: capabilities.md
-source_sha256: 528fc0b599554ace01a3a6b44bfa5bdf7f912ef8e637799a515ea96b96fc5c4a
+source_sha256: 3fac441ec0457e5d79439a3a72468fe508097a54bf2a8df2f75327bdaaddfdca
 ---
 
 # md2html, alles wat het doet
@@ -370,7 +370,7 @@ embed: true    # the screenshots are inside the page
 
 | Instelling | Wat het doet |
 |:--|:--|
-| `title`, `description`, `author` | de titel, en de metatags voor linkvoorbeelden |
+| `title`, `description`, `author`, `image` | de titel, en de metatags voor linkvoorbeelden |
 | `lang` | de taal: de eigen woorden en datums van de pagina in elk van de zeventien (`ja-Hira` is Japans in kana, `zh-Hant` Chinees in traditionele karakters, `yue` Kantonees) |
 | `translated_from`, `source_sha256` | voor een vertaling: het origineel, en de vingerafdruk van het origineel op het moment van vertalen |
 | `currency`, `rates` | de valuta van de bedragen op de pagina, en een bestand met de wisselkoersen van één dag: een valutaschakelaar in de balk |

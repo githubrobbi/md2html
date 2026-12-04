@@ -21,7 +21,7 @@ use alloc::collections::BTreeSet;
 pub(crate) use self::contents::{Chapter, Contents, Entry};
 pub(crate) use self::foot::pages_nav;
 pub(crate) use self::money::Money;
-use crate::config::{Direction, Ttl, Ui};
+use crate::config::{Direction, PreviewImage, Ttl, Ui};
 use crate::glossary::Term;
 use crate::render::{Article, Section};
 use crate::text::{Html, PathUrl, SafeUrl, json_str_into};
@@ -185,6 +185,9 @@ pub(crate) struct Meta {
     pub(crate) description: String,
     /// The author, plain.
     pub(crate) author: Option<String>,
+    /// The picture a link to the page shows where the link is shared, when
+    /// the author names one.
+    pub(crate) image: Option<PreviewImage>,
     /// More stylesheet, from the author.
     pub(crate) css: Style,
     /// More head, from the author, sanitized.

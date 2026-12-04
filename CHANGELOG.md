@@ -4,6 +4,14 @@ What changed in each version of md2html, newest first. The form is [Keep a Chang
 
 ## [Unreleased]
 
+### Added
+
+- A page can name the picture a link to it shows where the link is shared (a chat, a social network): `image: https://example.com/card.png` in the front matter, or `--set image=...`, writes the page's `og:image` and `twitter:card` (`summary_large_image`) beside the title and description it already gives a preview. The value is a full address on the web, starting with `https://` or `http://`: the service that shows the preview fetches the picture, and a page does not know the address it will be served at. Anything else is a warning in the front matter (where `image` was an unknown setting before, a warning too) and ends the run with 64 on the command line, and the page names no picture. The page itself never loads the picture, with or without `csp`, and a page without the setting is the same bytes as before.
+
+### Development
+
+- A link to the project's site shows md2html's card: `docs/social-card.png` (1200 by 630, drawn from `docs/social-card.svg`) is copied to the site, and `scripts/release/pages_site.py` gives every page of it, the front page, the handbook and the root documents, the card's address there as its `image`. A release whose sources have no card (one from before md2html knew the setting) gets its site without it; `scripts/release/test_pages_site.sh` holds both.
+
 ## [0.8.9] - 2026-12-04
 
 ### Fixed

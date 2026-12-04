@@ -9,7 +9,7 @@ footer: In Markdown schreven un vun **md2html 0.8.9** sülvst rendert, elk Bills
 csp: true
 embed: true
 translated_from: capabilities.md
-source_sha256: 528fc0b599554ace01a3a6b44bfa5bdf7f912ef8e637799a515ea96b96fc5c4a
+source_sha256: 3fac441ec0457e5d79439a3a72468fe508097a54bf2a8df2f75327bdaaddfdca
 ---
 
 # md2html, allens, wat dat kann
@@ -370,7 +370,7 @@ embed: true    # the screenshots are inside the page
 
 | Instellen | Wat dat deit |
 |:--|:--|
-| `title`, `description`, `author` | de Titel un de Meta-Tags för de Vörschau vun Links |
+| `title`, `description`, `author`, `image` | de Titel un de Meta-Tags för de Vörschau vun Links |
 | `lang` | de Spraak: de Siet ehr egen Wöör un de Datums in elk vun de söventein (`ja-Hira` is Japaansch in Kana, `zh-Hant` Chineesch in traditschonelle Schriftteken, `yue` Kantoneesch) |
 | `translated_from`, `source_sha256` | för en Översetten: dat Original un de Fingerafdruck vun't Original to de Tiet, as se översett worrn is |
 | `currency`, `rates` | de Geldsoort vun de Bedrääg op de Siet un en Datei mit de Wesselkursen vun een Dag: en Geldsoort-Schalter in de List |

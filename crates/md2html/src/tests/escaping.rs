@@ -210,6 +210,30 @@ fn the_brand_link_is_escaped_once() {
     assert!(!html.contains("&amp;amp;"), "{html}");
 }
 
+/// The picture of a link's preview: its address written once as an
+/// attribute's value, which nothing in it can end.
+///
+/// # Panics
+///
+/// When the address is not in the page's `og:image` with its `&` escaped
+/// exactly once and its quote and angle brackets as `%` escapes, or when
+/// its tag reaches the page as a tag.
+#[test]
+fn the_preview_image_is_escaped_once() {
+    let html = page_of(
+        "---\nimage: https://example.com/card.png?a=1&b=\"><script>alert(1)</script>\n---\nText.\n",
+        Path::new("notes.md"),
+    );
+    assert!(
+        html.contains(
+            "<meta property=\"og:image\" content=\"https://example.com/card.png?a=1&amp;b=%22%3E%3Cscript%3Ealert(1)%3C/script%3E\">"
+        ),
+        "{html}"
+    );
+    assert!(!html.contains("&amp;amp;"), "{html}");
+    assert!(!html.contains("<script>alert(1)"), "{html}");
+}
+
 /// A translation's notice and the language switch: the original's
 /// language, as its front matter names it, escaped once in the notice,
 /// the alternates and the switch.

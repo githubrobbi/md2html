@@ -9,7 +9,7 @@ footer: נכתב ב־Markdown והופק על ידי **md2html 0.8.9** עצמו,
 csp: true
 embed: true
 translated_from: capabilities.md
-source_sha256: 528fc0b599554ace01a3a6b44bfa5bdf7f912ef8e637799a515ea96b96fc5c4a
+source_sha256: 3fac441ec0457e5d79439a3a72468fe508097a54bf2a8df2f75327bdaaddfdca
 ---
 
 # md2html, כל מה שהוא עושה
@@ -370,7 +370,7 @@ embed: true    # the screenshots are inside the page
 
 | הגדרה | מה היא עושה |
 |:--|:--|
-| `title`, `description`, `author` | הכותרת, ותגי ה־meta לתצוגה מקדימה של קישורים |
+| `title`, `description`, `author`, `image` | הכותרת, ותגי ה־meta לתצוגה מקדימה של קישורים |
 | `lang` | השפה: מילות הדף עצמו והתאריכים בכל אחת משבע־עשרה השפות (`ja-Hira` היא יפנית בקאנה, `zh-Hant` סינית בסימנים מסורתיים, `yue` קנטונזית) |
 | `translated_from`, `source_sha256` | לתרגום: המקור שלו, וטביעת האצבע של המקור בזמן שתורגם |
 | `currency`, `rates` | המטבע של הסכומים בדף, וקובץ של שערי החליפין של יום אחד: מתג מטבע בסרגל |

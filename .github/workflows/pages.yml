@@ -8,10 +8,11 @@
 # documentation as the handbook md2html makes of docs/ (the capabilities
 # page in all seventeen languages among it), and the root documents those
 # pages link to (scripts/release/pages_site.py, which fails on a link that
-# leads nowhere). Built from the released tag's own sources with the tag's
-# own md2html, so the site shows what that release does; the script comes
-# from the default branch, so a release made before it existed is
-# published too.
+# leads nowhere), each naming the card a link to the site shows where it is
+# shared (docs/social-card.png). Built from the released tag's own sources
+# with the tag's own md2html, so the site shows what that release does; the
+# script comes from the default branch, so a release made before it existed
+# is published too.
 #
 # `workflow_dispatch` only: release.yml dispatches it once a release's tag
 # is verified (the release is created by GITHUB_TOKEN, whose events never

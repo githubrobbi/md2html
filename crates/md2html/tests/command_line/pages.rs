@@ -148,6 +148,48 @@ fn check_reports_and_writes_nothing() {
     assert!(!folder.has("broken.html") && !folder.has("fine.html"));
 }
 
+/// `image` names the picture a link to the page shows where it is
+/// shared, from the command line or the front matter.
+///
+/// A value that is no address on the web is a warning from a document and
+/// ends the run with 64 from the command line.
+///
+/// # Panics
+///
+/// When the page of `--set image=` with a full address does not name it
+/// as its `og:image`; when a path in the front matter is not the one
+/// finding of `--check`, at line 1; or when a path given with `--set` does
+/// not end the run with 64, says nothing of `image`, or writes a page.
+#[test]
+fn a_link_preview_s_picture_is_an_address_on_the_web() {
+    let folder = Folder::new("preview");
+    folder.write("notes.md", NOTES);
+    folder.write("card.md", "---\nimage: card.png\n---\n# Card\n\nText.\n");
+    folder
+        .run(&["--set", "image=https://example.com/card.png", "notes.md"])
+        .ends_with(0);
+    assert!(folder.read("notes.html").contains(
+        "<meta property=\"og:image\" content=\"https://example.com/card.png\">\
+<meta name=\"twitter:card\" content=\"summary_large_image\">"
+    ));
+    let found = folder.run(&["--check", "card.md"]);
+    found.ends_with(1);
+    assert_eq!(
+        found.err,
+        "card.md:1: front matter: image: `card.png` is not a full address on the web, which starts with https:// or http://\nmd2html: 1 to look at\n"
+    );
+    let refused = folder.run(&["--set", "image=card.png", "card.md"]);
+    refused.ends_with(64);
+    assert!(
+        refused
+            .err
+            .contains("image: `card.png` is not a full address on the web"),
+        "{}",
+        refused.err
+    );
+    assert!(!folder.has("card.html"));
+}
+
 /// Pages rendered into a folder keep their names, and `--nav` links each
 /// to the one before and after it.
 ///

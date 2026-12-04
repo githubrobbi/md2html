@@ -93,6 +93,7 @@ A key is read without regard to case, and `-` and `_` are the same (`Brand-Link`
 | `version` | a text | A version shown beside the date |
 | `description`, `summary` | a text | The page's meta description, instead of its lead |
 | `author`, `authors` | a text | The page's author, for its meta tags and the EPUB |
+| `image` | an address on the web | The picture a link to the page shows where the link is shared (a chat, a social network): the page's `og:image`, with `twitter:card` saying `summary_large_image`. A full address, starting with `https://` or `http://`: the service that shows the preview fetches the picture, and a page does not know the address it will be served at, so a path beside the page names none. Anything else is a warning, and the page names no picture. The page itself never loads it |
 | `footer` | Markdown | The fine print at the foot |
 | `css`, `stylesheet` | files | Stylesheets to add, next to the Markdown, separated by commas |
 | `head` | files | HTML to add to the head, from files next to the Markdown, separated by commas |

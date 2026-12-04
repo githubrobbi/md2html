@@ -6,8 +6,8 @@
 
 use std::path::Path;
 
-use super::{Scratch, article, assert_nested, index, own_glossary_only, page, page_with};
-use crate::config::{Diagrams, Settings};
+use super::{Scratch, article, assert_nested, index, own_glossary_only, page, page_with, warnings};
+use crate::config::{Diagrams, PreviewImage, Settings};
 use crate::document::{Shape, render_doc};
 
 /// A callout right after the title comes after the hero, not inside it.
@@ -334,6 +334,80 @@ fn the_fingerprint_opens_the_head_and_names_the_rest() {
         digest.starts_with(print),
         "the page without it hashes to it"
     );
+}
+
+/// A page without its fingerprint, which names every other byte of it.
+///
+/// # Panics
+///
+/// When `html` has no fingerprint, or the fingerprint's tag does not end.
+fn unprinted(html: &str) -> String {
+    let (before, after) = html
+        .split_once("<meta name=\"md2html-page\" content=\"")
+        .expect("a fingerprint");
+    let (_, rest) = after.split_once("\">").expect("the fingerprint ends");
+    format!("{before}{rest}")
+}
+
+/// The tags a page names the picture of a link's preview with, for the
+/// card at `https://example.com/card.png`.
+const CARD_TAGS: &str = "<meta property=\"og:image\" content=\"https://example.com/card.png\">\
+<meta name=\"twitter:card\" content=\"summary_large_image\">";
+
+/// `image` names the picture a link to the page shows where it is shared:
+/// once, after the preview's title and description, and nothing else of
+/// the page changes.
+///
+/// # Panics
+///
+/// When a page without the setting names a picture or a kind of card; when
+/// a page with it does not name both exactly once, right after
+/// `og:description`; or when the two pages differ in anything but those
+/// tags and their fingerprints.
+#[test]
+fn an_image_names_the_picture_of_a_link_preview() {
+    let text = "# T\n\nx\n";
+    let plain = page(text);
+    assert!(!plain.contains("og:image"), "{plain}");
+    assert!(!plain.contains("twitter:card"), "{plain}");
+    let with = page_with(text, &Settings {
+        image: PreviewImage::parse("https://example.com/card.png").ok(),
+        ..own_glossary_only()
+    });
+    assert_eq!(with.matches("og:image").count(), 1, "{with}");
+    assert_eq!(with.matches("twitter:card").count(), 1, "{with}");
+    assert!(
+        with.contains(&format!(
+            "<meta property=\"og:description\" content=\"x\">{CARD_TAGS}<meta name=\"color-scheme\""
+        )),
+        "{with}"
+    );
+    assert_eq!(
+        unprinted(&with).replacen(CARD_TAGS, "", 1),
+        unprinted(&plain)
+    );
+}
+
+/// The front matter's `image` is the page's `og:image`; one that is not an
+/// address on the web is a warning, and the page names no picture.
+///
+/// # Panics
+///
+/// When a full address in the front matter is not named by the page, or
+/// is warned about; or when a path beside the page is named by the page,
+/// or is not the one thing the author is told, with the setting's name.
+#[test]
+fn an_image_that_is_no_address_is_a_warning_and_no_tag() {
+    let good = "---\nimage: https://example.com/card.png\n---\n# T\n\nx\n";
+    assert!(page(good).contains(CARD_TAGS));
+    assert_eq!(warnings(good), Vec::<String>::new());
+    let bad = "---\nimage: card.png\n---\n# T\n\nx\n";
+    let html = page(bad);
+    assert!(!html.contains("og:image"), "{html}");
+    assert!(!html.contains("twitter:card"), "{html}");
+    assert_eq!(warnings(bad), [String::from(
+        "front matter: image: `card.png` is not a full address on the web, which starts with https:// or http://"
+    )]);
 }
 
 /// The title is the first heading of the first level, wherever it stands.
