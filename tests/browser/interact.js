@@ -122,10 +122,27 @@ function check(name, ok, detail) { if (!ok) failures++; results.push((ok ? 'PASS
     });
     if (lastListed) {
       await page.waitForTimeout(150);
-      const marked = await page.evaluate(() => { const a = document.querySelector('nav.toc a[aria-current]'); return a ? a.getAttribute('href') : ''; });
+      const marked = await page.evaluate(() => { const a = document.querySelector('nav.toc a[aria-current=location]'); return a ? a.getAttribute('href') : ''; });
       check('at an unlisted heading the outline marks the last listed one', marked === '#' + lastListed, marked + ' for #' + lastListed);
       check('and the bar names it', (await page.textContent('#crumb')).trim().length > 0);
     }
+    // At a larger text size (the body is zoomed) the outline still marks
+    // the heading the reader is at, not one further down the page.
+    await page.evaluate(() => { try { localStorage.setItem('iv-size', '150'); } catch (e) {} document.documentElement.style.setProperty('--zoom', '1.5'); });
+    await page.waitForTimeout(150);
+    const zoomedAt = await page.evaluate(() => {
+      const listed = [...document.querySelectorAll('nav.toc a[href^="#"]')].map(a => document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)))).filter(h => h && /^H[23]$/.test(h.tagName));
+      const h = listed[Math.floor(listed.length / 3)];
+      if (!h) return null;
+      h.scrollIntoView();
+      return h.id;
+    });
+    if (zoomedAt) {
+      await page.waitForTimeout(250);
+      const got = await page.evaluate(id => { const a = document.querySelector('nav.toc a[aria-current=location]'); return [a ? decodeURIComponent(a.getAttribute('href')) : '', Math.round(document.getElementById(id).getBoundingClientRect().top)]; }, zoomedAt);
+      if (got[1] < 200) check('at 150% text size the outline marks the heading the reader is at', got[0] === '#' + zoomedAt, got[0] + ' for #' + zoomedAt + ' at ' + got[1] + 'px');
+    }
+    await page.evaluate(() => { try { localStorage.removeItem('iv-size'); } catch (e) {} document.documentElement.style.setProperty('--zoom', '1'); });
   }
 
   // A figure.

@@ -55,7 +55,11 @@ if(r.top<b.top)box.scrollTop-=b.top-r.top+8;else if(r.bottom>b.bottom)box.scroll
 // A heading the outline does not list (its author left it out, or it stands
 // in a quote) marks nothing: the last listed one above it stays marked.
 var listed=heads.filter(function(h){return links[h.id];});
-function spy(){var y=scrollY+120,best=null;for(var i=0;i<listed.length;i++){if(listed[i].offsetTop<=y)best=listed[i];else break;}mark(best||listed[0]);}
+// The reader's place is measured in the window, where a heading is drawn:
+// a larger text size zooms the body, and a place counted inside the body
+// (offsetTop) then no longer agrees with the window's scroll. The line a
+// heading has to reach grows with the text, as the room kept above it does.
+function spy(){var y=120*(parseFloat(document.documentElement.style.getPropertyValue('--zoom'))||1),best=null;for(var i=0;i<listed.length;i++){if(listed[i].getBoundingClientRect().top<=y)best=listed[i];else break;}mark(best||listed[0]);}
 addEventListener('scroll',spy,{passive:true});addEventListener('load',spy);spy();
 // The language switch. Another version keeps the reader's place (the n-th
 // heading: a translation keeps the chapters); the reader's own browser, where
