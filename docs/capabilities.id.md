@@ -3,13 +3,13 @@ title: md2html, semua yang bisa dilakukannya
 description: md2html mengubah Markdown menjadi satu halaman web yang lengkap dan mandiri, dengan kerangka, pencarian, tema, glosarium, diagram, matematika, tujuh belas bahasa antarmuka, salinan PDF dan EPUB, serta halaman yang memperbarui dirinya sendiri. Halaman ini menunjukkan semuanya, dan dibuat dengannya.
 brand: md2html
 kicker: Kemampuan
-version: 0.8.9
+version: 0.8.10
 date: 2026-12-04
-footer: Ditulis dalam Markdown dan dirender oleh **md2html 0.8.9** sendiri, dengan setiap tangkapan layar, diagram, dan rumus berada di dalam satu berkas ini.
+footer: Ditulis dalam Markdown dan dirender oleh **md2html 0.8.10** sendiri, dengan setiap tangkapan layar, diagram, dan rumus berada di dalam satu berkas ini.
 csp: true
 embed: true
 translated_from: capabilities.md
-source_sha256: 3fac441ec0457e5d79439a3a72468fe508097a54bf2a8df2f75327bdaaddfdca
+source_sha256: 6f67d1e385cacd5f20a5a3198cc98aa4ad6ef855f4b45f2aeb2dc804fa923bca
 ---
 
 # md2html, semua yang bisa dilakukannya
@@ -39,7 +39,7 @@ md2html mengubah sebuah berkas Markdown menjadi satu halaman web yang tidak memb
 Pasang dengan pemasang milik Rust sendiri, dari kode sumbernya:
 
 ```console
-$ cargo install --git https://github.com/githubrobbi/md2html --tag v0.8.9 md2html --locked
+$ cargo install --git https://github.com/githubrobbi/md2html --tag v0.8.10 md2html --locked
 $ md2html notes.md
 md2html: notes.md -> notes.html (68504 bytes, 9 glossary terms, 0 of them shared)
 ```
@@ -360,9 +360,9 @@ title: md2html, everything it does
 description: md2html turns Markdown into one complete, self-contained web page ...
 brand: md2html
 kicker: Capabilities
-version: 0.8.9
+version: 0.8.10
 date: 2026-11-23
-footer: Written in Markdown and rendered by **md2html 0.8.9** itself ...
+footer: Written in Markdown and rendered by **md2html 0.8.10** itself ...
 csp: true      # only this page's own code may run
 embed: true    # the screenshots are inside the page
 ---

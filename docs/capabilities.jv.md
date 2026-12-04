@@ -3,13 +3,13 @@ title: md2html, kabèh sing bisa dilakoni
 description: md2html ngowahi Markdown dadi siji kaca wèb sing jangkep lan mandhiri, kanthi kerangka, panggolèkan, téma, glosarium, diagram, matématika, pitulas basa antarmuka, salinan PDF lan EPUB, lan kaca sing tansah nganyaraké awaké dhéwé. Kaca iki nuduhaké kabèh mau, lan digawé nganggo md2html.
 brand: md2html
 kicker: Kabisan
-version: 0.8.9
+version: 0.8.10
 date: 2026-12-04
-footer: Ditulis nganggo Markdown lan dirender déning **md2html 0.8.9** dhéwé, saben gambar layar, diagram lan rumus ana ing jero berkas siji iki.
+footer: Ditulis nganggo Markdown lan dirender déning **md2html 0.8.10** dhéwé, saben gambar layar, diagram lan rumus ana ing jero berkas siji iki.
 csp: true
 embed: true
 translated_from: capabilities.md
-source_sha256: 3fac441ec0457e5d79439a3a72468fe508097a54bf2a8df2f75327bdaaddfdca
+source_sha256: 6f67d1e385cacd5f20a5a3198cc98aa4ad6ef855f4b45f2aeb2dc804fa923bca
 ---
 
 # md2html, kabèh sing bisa dilakoni
@@ -39,7 +39,7 @@ md2html ngowahi berkas Markdown dadi siji kaca wèb sing ora butuh apa-apa manè
 Pasang nganggo panginstal Rust dhéwé, saka kode sumberé:
 
 ```console
-$ cargo install --git https://github.com/githubrobbi/md2html --tag v0.8.9 md2html --locked
+$ cargo install --git https://github.com/githubrobbi/md2html --tag v0.8.10 md2html --locked
 $ md2html notes.md
 md2html: notes.md -> notes.html (68504 bytes, 9 glossary terms, 0 of them shared)
 ```
@@ -360,9 +360,9 @@ title: md2html, everything it does
 description: md2html turns Markdown into one complete, self-contained web page ...
 brand: md2html
 kicker: Capabilities
-version: 0.8.9
+version: 0.8.10
 date: 2026-11-23
-footer: Written in Markdown and rendered by **md2html 0.8.9** itself ...
+footer: Written in Markdown and rendered by **md2html 0.8.10** itself ...
 csp: true      # only this page's own code may run
 embed: true    # the screenshots are inside the page
 ---
