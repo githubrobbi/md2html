@@ -4,6 +4,10 @@ What changed in each version of md2html, newest first. The form is [Keep a Chang
 
 ## [Unreleased]
 
+### Fixed
+
+- With the text enlarged or reduced from the page's "Aa" control, the outline marked the wrong section: at 150% a section further down the page than the one being read, at 85% an earlier one. The outline measured a heading's place inside the zoomed page and compared it with the window's scroll; it now measures where the heading is drawn in the window.
+
 ## [0.8.8] - 2026-12-03
 
 ### Added
