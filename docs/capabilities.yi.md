@@ -3,13 +3,13 @@ title: md2html, אַלץ וואָס עס טוט
 description: md2html מאַכט פֿון Markdown איין פֿולן, זעלבשטענדיקן וועב־בלאַט, מיט אַן אינהאַלט, זוכן, קאָליר־סכעמעס, אַ ווערטערבוך, דיאַגראַמען, מאַטעמאַטיק, אַן אינטערפֿייס אין זיבעצן שפּראַכן, PDF־ און EPUB־קאָפּיעס, און בלעטער וואָס האַלטן זיך אַליין אַקטועל. דער דאָזיקער בלאַט ווײַזט דאָס אַלץ, און איז געמאַכט געוואָרן דערמיט.
 brand: md2html
 kicker: מעגלעכקייטן
-version: 0.8.8
-date: 2026-12-03
-footer: געשריבן אין Markdown און אויסגעשטעלט פֿון **md2html 0.8.8** אַליין, מיט יעדן עקראַן־בילד, דיאַגראַם און פֿאָרמל אין דער דאָזיקער איינציקער טעקע.
+version: 0.8.9
+date: 2026-12-04
+footer: געשריבן אין Markdown און אויסגעשטעלט פֿון **md2html 0.8.9** אַליין, מיט יעדן עקראַן־בילד, דיאַגראַם און פֿאָרמל אין דער דאָזיקער איינציקער טעקע.
 csp: true
 embed: true
 translated_from: capabilities.md
-source_sha256: a7bfab7d31b65ba4d7c21a280f89904015c0bdf1abb9b283cb196e36b051cb7a
+source_sha256: 528fc0b599554ace01a3a6b44bfa5bdf7f912ef8e637799a515ea96b96fc5c4a
 ---
 
 # md2html, אַלץ וואָס עס טוט
@@ -39,7 +39,7 @@ md2html מאַכט פֿון אַ Markdown־טעקע איין וועב־בלאַ�
 מע אינסטאַלירט אים מיט Rusts אייגענעם אינסטאַלירער, פֿונעם מקור־קאָד:
 
 ```console
-$ cargo install --git https://github.com/githubrobbi/md2html --tag v0.8.8 md2html --locked
+$ cargo install --git https://github.com/githubrobbi/md2html --tag v0.8.9 md2html --locked
 $ md2html notes.md
 md2html: notes.md -> notes.html (68504 bytes, 9 glossary terms, 0 of them shared)
 ```
@@ -360,9 +360,9 @@ title: md2html, everything it does
 description: md2html turns Markdown into one complete, self-contained web page ...
 brand: md2html
 kicker: Capabilities
-version: 0.8.8
+version: 0.8.9
 date: 2026-11-23
-footer: Written in Markdown and rendered by **md2html 0.8.8** itself ...
+footer: Written in Markdown and rendered by **md2html 0.8.9** itself ...
 csp: true      # only this page's own code may run
 embed: true    # the screenshots are inside the page
 ---
