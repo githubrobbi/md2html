@@ -24,9 +24,7 @@ pub(super) fn helpers(manifest: &Manifest) -> String {
         .map(|&(_, pattern)| pattern)
         .collect();
     let regex = super::shell::shell_quote(&patterns.join("|"));
-    format!(
-        "\nhas_staged_code() {{ ! has_any_staged || printf '%s\\n' \"$STAGED_ALL\" | grep -Eq {regex}; }}\n"
-    )
+    format!("\nhas_staged_code() {{ ! has_any_staged || grep -Eq {regex} <<< \"$STAGED_ALL\"; }}\n")
 }
 
 #[cfg(test)]

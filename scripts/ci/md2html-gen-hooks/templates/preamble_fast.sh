@@ -86,7 +86,7 @@ while IFS= read -r staged_file; do
         STAGED_TOML_NONVET_FILES+=("$staged_file")
     fi
 done <<< "$STAGED_TOML_NONVET"
-has_staged_rs()          { printf '%s\n' "$STAGED_ALL" | grep -q '\.rs$';   }
+has_staged_rs()          { grep -q '\.rs$' <<< "$STAGED_ALL";   }
 has_staged_toml_nonvet() { [[ -n "${STAGED_TOML_NONVET//[[:space:]]/}" ]]; }
 has_staged_vet()         { [[ -n "${STAGED_VET//[[:space:]]/}" ]]; }
 has_any_staged()         { [[ -n "${STAGED_ALL//[[:space:]]/}" ]]; }

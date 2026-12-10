@@ -154,7 +154,7 @@ jobs:
               echo "| PR | #${PR_NUMBER} |"
               echo "| Title | \`${TITLE}\` |"
             } >> "$GITHUB_STEP_SUMMARY"
-            if printf '%s' "${TITLE}" | grep -qE "${PATTERN}"; then
+            if grep -qE "${PATTERN}" <<< "${TITLE}"; then
               echo "::notice::queued PR #${PR_NUMBER} title conforms: ${TITLE}"
               echo "| Result | ✅ conforms |" >> "$GITHUB_STEP_SUMMARY"
               exit 0
@@ -191,7 +191,7 @@ jobs:
           )
           EXISTING_ID=$(printf '%s\n' "${EXISTING_IDS}" | sed -n '1p')
 
-          if echo "$TITLE" | grep -qE "$PATTERN"; then
+          if grep -qE "$PATTERN" <<< "$TITLE"; then
             # ── Conforming title ───────────────────────────────────
             echo "::notice::PR title matches Conventional Commits: ${TITLE}"
             echo "✅ **Conforms** to Conventional Commits." >> "$GITHUB_STEP_SUMMARY"
