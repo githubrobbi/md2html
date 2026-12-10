@@ -98,7 +98,7 @@ TAG_RULESET_JSON=$(cat <<'JSON'
 JSON
 )
 ruleset_names="$(gh api "repos/${REPO}/rulesets" --jq '.[].name')"
-if printf '%s\n' "${ruleset_names}" | grep -qx "tag-protection-v-prefix"; then
+if grep -qx "tag-protection-v-prefix" <<< "${ruleset_names}"; then
   echo "   ↷ already exists - skipping"
 else
   printf '%s' "${TAG_RULESET_JSON}" | gh api -X POST "repos/${REPO}/rulesets" --input - >/dev/null

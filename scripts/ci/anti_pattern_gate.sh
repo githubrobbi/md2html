@@ -119,7 +119,7 @@ run_rule() {
   while IFS=: read -r file lineno content; do
     [[ -n "$file" ]] || continue
     # A comment only mentions the name.
-    if printf '%s\n' "$content" | grep -Eq '^[[:space:]]*//'; then
+    if grep -Eq '^[[:space:]]*//' <<< "$content"; then
       continue
     fi
     report "$label" "$file:$lineno: ${content#"${content%%[![:space:]]*}"}"
